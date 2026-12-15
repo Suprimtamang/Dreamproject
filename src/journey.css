@@ -1,0 +1,387 @@
+#ascent {
+  height: 760svh;
+  position: relative;
+  background: #0a1815;
+}
+#ascent:focus {
+  outline: none;
+}
+.pinned {
+  position: sticky;
+  top: 0;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100svh;
+  min-height: 500px;
+  display: grid;
+  align-items: center;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(26px, 5svh, 70px) var(--gutter) clamp(36px, 6svh, 75px);
+}
+.scene {
+  position: absolute;
+  z-index: -2;
+  right: 0;
+  top: 47%;
+  width: 71%;
+  height: min(100%, 44vw);
+  transform: translateY(-50%);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 17%,
+    #000 76%,
+    transparent
+  );
+}
+.scene img,
+.scene video {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: 50% 50%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #0004 10%,
+    #000e 24%,
+    #000 36%
+  );
+}
+.scene video {
+  opacity: 0;
+}
+.scene video.visible {
+  opacity: 1;
+}
+.scene:has(.visible) .still {
+  visibility: hidden;
+}
+.pinned:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#091714b8, transparent 24%, transparent 68%, #091714b8),
+    linear-gradient(90deg, #0a1815 15%, transparent 47%);
+  z-index: -1;
+  pointer-events: none;
+}
+.film-head,
+.film-head > a {
+  display: flex;
+  align-items: center;
+}
+.film-head {
+  justify-content: space-between;
+}
+.film-head > a:last-child {
+  gap: 9px;
+}
+.film-head > a:last-child svg {
+  width: 16px;
+}
+.film-head .mountain {
+  width: 53px;
+}
+.chapter {
+  max-width: 31vw;
+  padding-block: 28px;
+}
+.chapter h2 {
+  font-size: clamp(46px, 5.55vw, 110px);
+  margin: 0.33em 0;
+  letter-spacing: -0.04em;
+}
+.chapter p {
+  max-width: 21em;
+  width: 95%;
+  color: var(--muted);
+}
+.timeline {
+  display: flex;
+  align-items: flex-end;
+  gap: 7vw;
+  padding-bottom: 30px;
+}
+.trail {
+  position: relative;
+  height: clamp(50px, 7.2svh, 98px);
+  flex: 1;
+  margin-inline: 16px;
+}
+.trail .route {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #e5d7afaa;
+  overflow: visible;
+}
+.trail button {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  height: 100%;
+  width: min(14%, 72px);
+  transform: translateX(-50%);
+  color: var(--muted);
+}
+.trail button:before {
+  content: "";
+  position: absolute;
+  border: 1px solid #d6cdb9;
+  background: #15281d;
+  border-radius: 50%;
+  height: 7px;
+  width: 7px;
+  top: var(--y);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transition: box-shadow 0.3s;
+}
+
+.trail button span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 10px 0;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+}
+.trail button.passed:before,
+.trail button[aria-current="true"]:before,
+.trail button:hover:before {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.trail button[aria-current="true"]:before,
+.trail button:hover:before {
+  box-shadow:
+    0 0 0 5px #f4d59421,
+    0 0 15px #f2cf7399;
+}
+.trail button[aria-current="true"],
+.trail button:hover {
+  color: var(--gold);
+}
+#climber {
+  position: absolute;
+  width: 24px;
+  color: var(--gold);
+  transform: translate(-50%, calc(-100% - 1px));
+  pointer-events: none;
+  filter: drop-shadow(0 1px 5px #000b);
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  justify-content: center;
+}
+.transport #prev .arrow {
+  transform: rotate(180deg);
+}
+.transport .cue {
+  position: absolute;
+  top: calc(100% + 16px);
+  font-size: 9.5px;
+  letter-spacing: 0.17em;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.transport #play {
+  background: var(--paper);
+  color: var(--green);
+  height: 54px;
+  width: 54px;
+}
+.transport #play:hover {
+  background: var(--gold);
+}
+.transport #play .icon {
+  width: 17px;
+}
+@media (min-aspect-ratio: 2/1) {
+  .scene {
+    width: 68%;
+  }
+  .scene img,
+  .scene video {
+    object-fit: contain;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 1%,
+      #000 20%,
+      #000 90%,
+      transparent
+    );
+  }
+}
+@media (max-aspect-ratio: 13/10) {
+  .scene {
+    width: 71%;
+    height: 43vw;
+  }
+  .chapter {
+    max-width: 34vw;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 740px) and (min-height: 551px) {
+  #ascent {
+    height: 680svh;
+  }
+  .pinned {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: clamp(15px, 3svh, 40px) var(--gutter);
+    min-height: 580px;
+  }
+  .film-head > a:first-child {
+    gap: 9px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+  }
+  .film-head > a:last-child {
+    font-size: 12px;
+  }
+  .film-head .mountain {
+    width: 38px;
+  }
+  .scene {
+    z-index: 0;
+    position: relative;
+    order: 1;
+    right: auto;
+    top: auto;
+    width: calc(100% + 2 * var(--gutter));
+    margin-inline: calc(-1 * var(--gutter));
+    height: min(66vw, 39svh);
+    transform: none;
+    mask-image: linear-gradient(transparent, #000 12%, #000 85%, transparent);
+    pointer-events: none;
+  }
+  .scene img,
+  .scene video {
+    object-fit: cover;
+    mask-image: none;
+  }
+  .scene {
+    max-width: 76svh;
+    align-self: center;
+  }
+  .film-head {
+    order: 0;
+  }
+  .chapter {
+    order: 2;
+    max-width: none;
+    padding: 0;
+    text-align: center;
+    min-height: 160px;
+  }
+  .chapter .eyebrow {
+    justify-content: center;
+    font-size: 10px;
+  }
+  .chapter .rule {
+    display: none;
+  }
+  .chapter h2 {
+    font-size: clamp(41px, 10.6vw, 67px);
+    margin: 12px 0;
+  }
+  .chapter p {
+    margin: auto;
+    max-width: 29em;
+    font-size: clamp(14px, 2.4vw, 17px);
+  }
+  .timeline {
+    order: 3;
+    display: grid;
+    gap: 44px;
+    padding: 0;
+  }
+  .trail {
+    margin-inline: 18px;
+    height: 40px;
+  }
+  #climber {
+    width: 20px;
+  }
+  .trail button span {
+    font-size: 11px;
+  }
+  .transport {
+    gap: 18px;
+  }
+  .transport #play {
+    height: 47px;
+    width: 47px;
+  }
+  .transport .cue {
+    display: none;
+  }
+}
+@media (max-height: 730px) and (max-aspect-ratio: 1/1) {
+  .pinned {
+    padding-block: 15px;
+  }
+  .scene {
+    height: min(56vw, 34svh);
+  }
+  .chapter {
+    min-height: 142px;
+  }
+  .chapter h2 {
+    font-size: 41px;
+    margin: 9px 0;
+  }
+  .chapter p {
+    font-size: 14px;
+  }
+}
+@media (max-height: 550px) and (min-aspect-ratio: 1001/1000) {
+  .pinned {
+    padding: 16px var(--gutter) 38px;
+    min-height: 335px;
+  }
+  .chapter {
+    padding: 8px 0;
+    max-width: 37vw;
+  }
+  .chapter h2 {
+    font-size: 6vw;
+    margin: 0.2em 0;
+  }
+  .chapter p {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .timeline {
+    padding-bottom: 0;
+  }
+  .trail {
+    height: 29px;
+  }
+  .transport .cue {
+    display: none;
+  }
+  .transport #play,
+  .transport .circle {
+    width: 38px;
+    height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ascent {
+    height: 470svh;
+  }
+}
